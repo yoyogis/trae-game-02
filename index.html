@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D推箱子游戏</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+        #game-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        #game-controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+        }
+        #game-controls button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        #game-controls button:hover {
+            background-color: #45a049;
+        }
+        #game-controls button.active {
+            background-color: #2196F3;
+        }
+        #level-select {
+            padding: 8px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: white;
+            color: black;
+            font-size: 14px;
+        }
+        #game-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            text-align: right;
+        }
+        #game-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        #game-overlay.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="game-controls">
+            <button id="view-mode-btn" class="active">第一人称视角</button>
+            <button id="reset-btn">重置关卡</button>
+            <select id="level-select">
+                <option value="0">关卡 1</option>
+                <option value="1">关卡 2</option>
+                <option value="2">关卡 3</option>
+            </select>
+        </div>
+        <div id="game-info">
+            <div>移动：WASD 或 方向键</div>
+            <div>视角：鼠标或箭头键</div>
+            <div id="level-display">关卡 1</div>
+            <div id="moves-display">移动次数：0</div>
+        </div>
+        <div id="game-overlay" class="hidden">
+            <div style="font-size: 36px; margin-bottom: 20px;">恭喜你完成关卡！</div>
+            <div style="font-size: 18px; margin-bottom: 30px;">点击继续下一关</div>
+        </div>
+    </div>
+
+    <!-- Three.js库 -->
+    <script src="node_modules/three/build/three.min.js"></script>
+    <!-- 控制器 -->
+    <script src="node_modules/three/examples/js/controls/OrbitControls.js"></script>
+    <script src="node_modules/three/examples/js/controls/PointerLockControls.js"></script>
+    <!-- 加载器 -->
+    <script src="node_modules/three/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="node_modules/three/examples/js/loaders/OBJLoader.js"></script>
+    <script src="node_modules/three/examples/js/loaders/MTLLoader.js"></script>
+    <!-- 引入音效库 -->
+    <script src="https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js"></script>
+
+    <script src="game.js"></script>
+</body>
+</html>
