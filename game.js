@@ -1,3 +1,10 @@
+import * as THREE from './node_modules/three/build/three.module.min.js';
+import OrbitControls from './node_modules/three/examples/jsm/controls/OrbitControls.js';
+import PointerLockControls from './node_modules/three/examples/jsm/controls/PointerLockControls.js';
+
+// 将THREE对象设置为全局变量，以便其他脚本可以访问
+window.THREE = THREE;
+
 class SokobanGame {
     constructor() {
         this.init();
@@ -128,7 +135,7 @@ class SokobanGame {
 
     initControls() {
         // 轨道控制器（全局地图视角）
-        this.orbitControls = new THREE.OrbitControls(this.camera, document.body);
+        this.orbitControls = new OrbitControls(this.camera, document.body);
         this.orbitControls.enableDamping = true;
         this.orbitControls.dampingFactor = 0.05;
         this.orbitControls.enableRotate = true;
@@ -138,7 +145,7 @@ class SokobanGame {
         this.orbitControls.update();
 
         // 第一人称控制器
-        this.firstPersonControls = new THREE.PointerLockControls(this.camera);
+        this.firstPersonControls = new PointerLockControls(this.camera);
         this.firstPersonControls.enableDamping = true;
         this.firstPersonControls.dampingFactor = 0.05;
         this.firstPersonControls.maxPolarAngle = Math.PI / 2.5; // 限制向上看的角度
